@@ -1,0 +1,23 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /scores/{scoreId} {
+      // 랭킹 조회는 누구나 가능
+      allow read: if true;
+
+      // 기록 저장만 허용, 형식이 올바른 경우에만 (조작 방지)
+      allow create: if request.resource.data.keys().hasOnly(['nickname', 'ms', 'createdAt'])
+                    && request.resource.data.nickname is string
+                    && request.resource.data.nickname.size() > 0
+                    && request.resource.data.nickname.size() <= 20
+                    && request.resource.data.ms is number
+                    && request.resource.data.ms > 0
+                    && request.resource.data.ms < 20000
+                    && request.resource.data.createdAt == request.time;
+
+      // 기존 기록 수정/삭제는 금지
+      allow update, delete: if false;
+    }
+  }
+}
