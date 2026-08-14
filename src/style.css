@@ -1,0 +1,133 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+#app {
+  height: 100%;
+}
+
+.screen {
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  color: #ffffff;
+  text-align: center;
+  padding: 16px;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.1s ease;
+}
+
+.screen--idle {
+  background-color: #222831;
+}
+
+.screen--waiting {
+  background-color: #1e4fd8;
+}
+
+.screen--ready {
+  background-color: #d81e1e;
+}
+
+.screen--result {
+  background-color: #1e9e4f;
+  cursor: default;
+}
+
+.screen--failed {
+  background-color: #4a4a4a;
+}
+
+.title {
+  font-size: clamp(24px, 5vw, 40px);
+  font-weight: 700;
+}
+
+.subtitle {
+  font-size: clamp(16px, 3vw, 20px);
+  opacity: 0.9;
+}
+
+.big-number {
+  font-size: clamp(40px, 10vw, 72px);
+  font-weight: 800;
+}
+
+.btn {
+  padding: 12px 28px;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: #222831;
+  cursor: pointer;
+}
+
+.btn:hover {
+  opacity: 0.9;
+}
+
+.result-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  cursor: default;
+}
+
+.nickname-form {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+  cursor: default;
+}
+
+.nickname-form input {
+  padding: 10px 14px;
+  font-size: 16px;
+  border-radius: 8px;
+  border: none;
+  width: 200px;
+}
+
+.ranking {
+  background-color: rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  padding: 16px 24px;
+  min-width: 260px;
+  cursor: default;
+}
+
+.ranking h3 {
+  margin: 0 0 12px;
+}
+
+.ranking ol {
+  margin: 0;
+  padding: 0 0 0 20px;
+  text-align: left;
+}
+
+.ranking li {
+  margin-bottom: 4px;
+}
+
+.status-msg {
+  font-size: 14px;
+  opacity: 0.85;
+  min-height: 20px;
+}
