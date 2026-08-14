@@ -67,4 +67,4 @@ npm run dev
 1. 저장소 **Settings > Pages**에서 Source를 "GitHub Actions"로 설정합니다.
 2. 위 "Firebase 설정 방법"의 6번 항목대로 Firebase 관련 Secrets를 등록합니다.
 3. 이 브랜치를 `main`에 merge하면 워크플로우가 실행되어 자동 배포됩니다. (저장소의 기본 브랜치가 `main`이 아니라면 `.github/workflows/deploy.yml`의 `branches` 값을 실제 기본 브랜치명으로 수정하세요.)
-4. `vite.config.js`의 `base`는 현재 저장소명(`khk_test`)에 맞춰 `/khk_test/`로 설정되어 있습니다. 저장소명이 바뀌면 함께 수정해야 합니다.
+4. `vite.config.js`의 `base`는 현재 저장소명(`KHK_TEST`, 대소문자 구분됨)에 맞춰 `/KHK_TEST/`로 설정되어 있습니다. 저장소명이 바뀌면 함께 수정해야 합니다.
